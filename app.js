@@ -345,10 +345,11 @@ function saveUserStations() { localStorage.setItem(LS.userStations, JSON.stringi
 
 /* ---------- server sync (offline-first) ---------- */
 
+const API_BASE = window.CNG_API_BASE || "";
 let outbox = JSON.parse(localStorage.getItem(LS.outbox) || "[]");
 
 function apiPost(pathname, payload) {
-  fetch(pathname, {
+  fetch(API_BASE + pathname, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
@@ -371,7 +372,7 @@ function flushOutbox() {
 async function syncPull() {
   let d;
   try {
-    d = await (await fetch("/api/data")).json();
+    d = await (await fetch(API_BASE + "/api/data")).json();
   } catch { return; }
   Object.entries(d.reports || {}).forEach(([id, arr]) => {
     const seen = new Set((state.reports[id] || []).map((r) => r.t + "|" + r.s));

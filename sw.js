@@ -1,7 +1,7 @@
-const SHELL_CACHE = "cngsaathi-shell-v2";
+const SHELL_CACHE = "cngsaathi-shell-v3";
 const TILE_CACHE = "cngsaathi-tiles-v1";
 const SHELL = [
-  "./", "index.html", "styles.css", "app.js",
+  "./", "index.html", "styles.css", "app.js", "config.js",
   "seed-stations.js", "fuel-stations.js", "manifest.json",
   "icon-192.png", "icon-512.png",
 ];

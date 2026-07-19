@@ -68,7 +68,10 @@ const STR = {
     maxGap: "सबसे बड़ा गैप",
     routeOff: "रूट हटा दिया",
     kmUnit: "किमी",
+    mUnit: "मी",
     rangeAll: "सब",
+    drivers: "ड्राइवर",
+    newPumpDefault: "CNG पंप (नया)",
   },
   en: {
     appName: "CNG Saathi",
@@ -137,7 +140,152 @@ const STR = {
     maxGap: "longest gap",
     routeOff: "Route cleared",
     kmUnit: "km",
+    mUnit: "m",
     rangeAll: "All",
+    drivers: "drivers",
+    newPumpDefault: "CNG pump (new)",
+  },
+  mr: {
+    appName: "CNG साथी",
+    appTag: "ड्रायव्हर ते ड्रायव्हर, ताजी खबर",
+    searchPh: "शहर किंवा पंप शोधा…",
+    geoBtn: "📍 माझ्याजवळचे CNG पंप दाखवा",
+    addFab: "➕ पंप जोडा",
+    credits: "स्टेशन डेटा © OpenStreetMap contributors (ODbL) + तुमच्यासारखे ड्रायव्हर",
+    statusYes: "🟢 CNG मिळत आहे",
+    statusNo: "🔴 CNG नाही",
+    statusQueue: "🟠 मोठी रांग आहे",
+    statusNone: "अजून एकही रिपोर्ट नाही — पहिला रिपोर्ट तुम्ही करा",
+    old: "जुनी माहिती",
+    btnYes: "आहे ✅",
+    btnNo: "नाही ❌",
+    btnQueue: "रांग ⏳",
+    btnNav: "रस्ता 📍",
+    justNow: "आत्ताच",
+    minAgo: "मिनिटांपूर्वी",
+    hrAgo: "तासांपूर्वी",
+    dayAgo: "दिवसांपूर्वी",
+    thanks: "धन्यवाद! 🙏 रिपोर्ट नोंदवला",
+    addTitle: "नवीन CNG पंप जोडा",
+    addSub: "अ‍ॅपमध्ये नसलेला पंप जोडून सर्व ड्रायव्हरांना मदत करा",
+    addAtPump: "📍 मी आत्ता पंपावर आहे — माझे लोकेशन घ्या",
+    addOnMap: "🗺️ नकाशावर जागा निवडा",
+    addNameLabel: "पंपाचे नाव (उदा. HP CNG, सागर रोड)",
+    addNamePh: "नाव लिहा (रिकामेही चालेल)",
+    addSave: "पंप जोडा ✅",
+    cancel: "रद्द करा",
+    mapHint: "👇 पंपाच्या जागेवर नकाशा दाबा",
+    firstReportQ: "तिथे आत्ता CNG मिळते आहे का?",
+    skip: "नंतर सांगेन",
+    added: "नवीन पंप जोडला! 🎉",
+    emptyList: "काही सापडले नाही. शोध बदला किंवा ➕ ने पंप जोडा.",
+    geoFail: "लोकेशन मिळाले नाही — वर शोधातून शहर शोधा",
+    reports: "रिपोर्ट",
+    history: "मागील रिपोर्ट",
+    locating: "लोकेशन घेत आहे…",
+    followOn: "🛰️ लाइव्ह मोड सुरू — नकाशा तुमच्यासोबत चालेल",
+    followOff: "लाइव्ह मोड बंद",
+    fuelName: "पेट्रोल पंप",
+    candSub: "पेट्रोल पंप (OSM वरून) — CNG ची खात्री नाही",
+    candQ: "इथे CNG मिळते का?",
+    candYes: "हो, इथे CNG मिळते ✅",
+    candNo: "नाही, फक्त पेट्रोल/डिझेल ❌",
+    candSkip: "माहीत नाही",
+    queueQ: "रांग किती मोठी आहे?",
+    mins: "मिनिटे",
+    hourPlus: "तास+",
+    priceUnknown: "💰 भाव माहीत नाही",
+    priceLabel: "💰 CNG भाव",
+    setPrice: "भाव सांगा ✏️",
+    priceSave: "भाव सेव्ह करा ✅",
+    open24yes: "🌙 रात्री उघडा",
+    open24no: "🌙 रात्री बंद",
+    open24unknown: "🌙 रात्रीचे माहीत नाही",
+    openYes: "उघडा",
+    openNo: "बंद",
+    share: "📲 WhatsApp वर पाठवा",
+    shareStatus: "CNG साथी वर पाहिले:",
+    routeHint: "आधी वर गंतव्याचे नाव लिहा, मग 🛣️ दाबा",
+    routeFail: "रस्ता सापडला नाही — शहराचे नाव तपासा",
+    onRoute: "CNG पंप रस्त्यावर",
+    maxGap: "सर्वात मोठे अंतर",
+    routeOff: "रूट काढला",
+    kmUnit: "किमी",
+    mUnit: "मी",
+    rangeAll: "सर्व",
+    drivers: "ड्रायव्हर",
+    newPumpDefault: "CNG पंप (नवीन)",
+  },
+  gu: {
+    appName: "CNG સાથી",
+    appTag: "ડ્રાઇવરથી ડ્રાઇવર સુધી, તાજા સમાચાર",
+    searchPh: "શહેર કે પંપ શોધો…",
+    geoBtn: "📍 મારી નજીકના CNG પંપ બતાવો",
+    addFab: "➕ પંપ ઉમેરો",
+    credits: "સ્ટેશન ડેટા © OpenStreetMap contributors (ODbL) + તમારા જેવા ડ્રાઇવરો",
+    statusYes: "🟢 CNG મળે છે",
+    statusNo: "🔴 CNG નથી",
+    statusQueue: "🟠 લાંબી લાઇન છે",
+    statusNone: "હજુ કોઈ રિપોર્ટ નથી — પહેલો રિપોર્ટ તમે કરો",
+    old: "જૂની માહિતી",
+    btnYes: "છે ✅",
+    btnNo: "નથી ❌",
+    btnQueue: "લાઇન ⏳",
+    btnNav: "રસ્તો 📍",
+    justNow: "હમણાં જ",
+    minAgo: "મિનિટ પહેલાં",
+    hrAgo: "કલાક પહેલાં",
+    dayAgo: "દિવસ પહેલાં",
+    thanks: "આભાર! 🙏 રિપોર્ટ નોંધાયો",
+    addTitle: "નવો CNG પંપ ઉમેરો",
+    addSub: "એપમાં ન હોય તેવો પંપ ઉમેરી બધા ડ્રાઇવરોને મદદ કરો",
+    addAtPump: "📍 હું અત્યારે પંપ પર છું — મારું લોકેશન લો",
+    addOnMap: "🗺️ નકશા પર જગ્યા પસંદ કરો",
+    addNameLabel: "પંપનું નામ (દા.ત. HP CNG, સાગર રોડ)",
+    addNamePh: "નામ લખો (ખાલી પણ ચાલશે)",
+    addSave: "પંપ ઉમેરો ✅",
+    cancel: "રદ કરો",
+    mapHint: "👇 પંપની જગ્યાએ નકશો દબાવો",
+    firstReportQ: "ત્યાં અત્યારે CNG મળે છે?",
+    skip: "પછી કહીશ",
+    added: "નવો પંપ ઉમેરાયો! 🎉",
+    emptyList: "કંઈ મળ્યું નહીં. શોધ બદલો કે ➕ થી પંપ ઉમેરો.",
+    geoFail: "લોકેશન ન મળ્યું — ઉપર શોધમાંથી શહેર શોધો",
+    reports: "રિપોર્ટ",
+    history: "પાછલા રિપોર્ટ",
+    locating: "લોકેશન લેવાય છે…",
+    followOn: "🛰️ લાઇવ મોડ ચાલુ — નકશો તમારી સાથે ચાલશે",
+    followOff: "લાઇવ મોડ બંધ",
+    fuelName: "પેટ્રોલ પંપ",
+    candSub: "પેટ્રોલ પંપ (OSM માંથી) — CNG ની ખાતરી નથી",
+    candQ: "શું અહીં CNG મળે છે?",
+    candYes: "હા, અહીં CNG મળે છે ✅",
+    candNo: "ના, ફક્ત પેટ્રોલ/ડીઝલ ❌",
+    candSkip: "ખબર નથી",
+    queueQ: "લાઇન કેટલી લાંબી છે?",
+    mins: "મિનિટ",
+    hourPlus: "કલાક+",
+    priceUnknown: "💰 ભાવ ખબર નથી",
+    priceLabel: "💰 CNG ભાવ",
+    setPrice: "ભાવ જણાવો ✏️",
+    priceSave: "ભાવ સેવ કરો ✅",
+    open24yes: "🌙 રાત્રે ખુલ્લું",
+    open24no: "🌙 રાત્રે બંધ",
+    open24unknown: "🌙 રાતની ખબર નથી",
+    openYes: "ખુલ્લું",
+    openNo: "બંધ",
+    share: "📲 WhatsApp પર મોકલો",
+    shareStatus: "CNG સાથી પર જોયું:",
+    routeHint: "પહેલા ઉપર મંજિલનું નામ લખો, પછી 🛣️ દબાવો",
+    routeFail: "રસ્તો ન મળ્યો — શહેરનું નામ તપાસો",
+    onRoute: "CNG પંપ રસ્તા પર",
+    maxGap: "સૌથી મોટો ગેપ",
+    routeOff: "રૂટ કાઢી નાખ્યો",
+    kmUnit: "કિમી",
+    mUnit: "મી",
+    rangeAll: "બધા",
+    drivers: "ડ્રાઇવર",
+    newPumpDefault: "CNG પંપ (નવો)",
   },
 };
 
@@ -177,8 +325,13 @@ const state = {
   routeSet: null,
 };
 
-const t = (k) => STR[state.lang][k] || k;
+const t = (k) => STR[state.lang]?.[k] ?? STR.hi[k] ?? k;
 const $ = (id) => document.getElementById(id);
+
+if (!localStorage.getItem("cngsaathi_device")) {
+  localStorage.setItem("cngsaathi_device", crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now());
+}
+const DEVICE = localStorage.getItem("cngsaathi_device");
 
 function allStations() {
   return SEED_STATIONS.concat(state.userStations);
@@ -255,12 +408,12 @@ function latestReport(id) {
 
 function addReport(id, status, q) {
   if (!state.reports[id]) state.reports[id] = [];
-  const rep = { s: status, t: Date.now() };
+  const rep = { s: status, t: Date.now(), d: DEVICE.slice(0, 6) };
   if (q) rep.q = q;
   state.reports[id].push(rep);
   if (state.reports[id].length > 20) state.reports[id] = state.reports[id].slice(-20);
   saveReports();
-  apiPost("/api/report", { station: id, s: status, q: q || null, t: rep.t });
+  apiPost("/api/report", { station: id, s: status, q: q || null, t: rep.t, d: DEVICE });
   toast(t("thanks"));
   refresh();
 }
@@ -287,8 +440,8 @@ function haversineKm(a, b) {
 function distText(s) {
   if (!state.pos) return "";
   const km = haversineKm(state.pos, s);
-  if (km < 1) return `${Math.round(km * 1000)} ${state.lang === "hi" ? "मी" : "m"}`;
-  return `${km < 10 ? km.toFixed(1) : Math.round(km)} ${state.lang === "hi" ? "किमी" : "km"}`;
+  if (km < 1) return `${Math.round(km * 1000)} ${t("mUnit")}`;
+  return `${km < 10 ? km.toFixed(1) : Math.round(km)} ${t("kmUnit")}`;
 }
 
 const STATUS_KEY = { yes: "statusYes", no: "statusNo", queue: "statusQueue" };
@@ -299,10 +452,11 @@ function statusInfo(id) {
   const r = latestReport(id);
   if (!r) return { cls: "none", html: `<span class="s-none">${t("statusNone")}</span>` };
   const stale = Date.now() - r.t > FRESH_MS;
-  const n24 = state.reports[id].filter((x) => Date.now() - x.t < FRESH_MS).length;
+  const fresh = state.reports[id].filter((x) => Date.now() - x.t < FRESH_MS);
+  const nDrivers = new Set(fresh.map((x) => x.d || "x" + x.t)).size;
   const cls = stale ? "none" : r.s;
   const qtxt = r.s === "queue" && r.q ? ` (~${r.q === 60 ? "1 " + t("hourPlus") : r.q + " " + t("mins")})` : "";
-  const trust = n24 ? ` · ${n24} ${t("reports")}` : " · " + t("old");
+  const trust = nDrivers ? ` · ${nDrivers} ${t("drivers")}` : " · " + t("old");
   return {
     cls,
     html: `<span class="s-${r.s}">${t(STATUS_KEY[r.s])}${qtxt}</span>` +
@@ -676,7 +830,7 @@ function openAddNameSheet(loc) {
 function saveNewStation(lat, lon, name, id) {
   const s = {
     id: id || "u" + Date.now(),
-    name: name || (state.lang === "hi" ? "CNG पंप (नया)" : "CNG pump (new)"),
+    name: name || t("newPumpDefault"),
     brand: "",
     lat: +(+lat).toFixed(6),
     lon: +(+lon).toFixed(6),
@@ -784,11 +938,22 @@ function toast(msg) {
   toastTimer = setTimeout(() => el.classList.add("hidden"), 2200);
 }
 
+const LANGS = [["hi", "हिन्दी", "हिं"], ["en", "English", "EN"], ["mr", "मराठी", "मरा"], ["gu", "ગુજરાતી", "ગુજ"]];
+
 function applyLang() {
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-ph]").forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
-  $("langBtn").textContent = state.lang === "hi" ? "EN" : "हिं";
+  $("langBtn").textContent = (LANGS.find(([c]) => c === state.lang) || LANGS[0])[2];
   document.documentElement.lang = state.lang;
+}
+
+function openLangSheet() {
+  openSheet(`
+    <h2>भाषा / Language</h2>
+    <div class="big-btns">
+      ${LANGS.map(([c, n]) => `<button class="${c === state.lang ? "btn-yes" : "btn-plain"}" data-act="lang" data-lang="${c}">${n}</button>`).join("")}
+    </div>
+  `);
 }
 
 function refresh() {
@@ -820,7 +985,7 @@ function handleAction(btn) {
     if (val > 30 && val < 200) {
       state.prices[id] = { price: val, t: Date.now() };
       localStorage.setItem(LS.prices, JSON.stringify(state.prices));
-      apiPost("/api/price", { station: id, price: val, t: Date.now() });
+      apiPost("/api/price", { station: id, price: val, t: Date.now(), d: DEVICE });
       toast(t("thanks"));
     }
     closeSheet();
@@ -828,7 +993,7 @@ function handleAction(btn) {
     const v = (state.open24[id] ||= { yes: 0, no: 0 });
     act === "o24-yes" ? v.yes++ : v.no++;
     localStorage.setItem(LS.open24, JSON.stringify(state.open24));
-    apiPost("/api/open24", { station: id, val: act === "o24-yes", t: Date.now() });
+    apiPost("/api/open24", { station: id, val: act === "o24-yes", t: Date.now(), d: DEVICE });
     toast(t("thanks"));
     openStationSheet(id);
   } else if (act === "nav") {
@@ -857,10 +1022,16 @@ function handleAction(btn) {
   } else if (act === "cand-no") {
     if (!state.noCng.includes(id)) state.noCng.push(id);
     localStorage.setItem(LS.noCng, JSON.stringify(state.noCng));
-    apiPost("/api/nocng", { station: id, t: Date.now() });
+    apiPost("/api/nocng", { station: id, t: Date.now(), d: DEVICE });
     toast(t("thanks"));
     closeSheet();
     removeCandidate(id);
+  } else if (act === "lang") {
+    state.lang = btn.dataset.lang;
+    localStorage.setItem(LS.lang, state.lang);
+    applyLang();
+    refresh();
+    closeSheet();
   } else if (act === "close") {
     closeSheet();
   }
@@ -907,12 +1078,7 @@ $("locateBtn").addEventListener("click", () => {
 });
 $("addFab").addEventListener("click", openAddSheet);
 $("sheetBackdrop").addEventListener("click", closeSheet);
-$("langBtn").addEventListener("click", () => {
-  state.lang = state.lang === "hi" ? "en" : "hi";
-  localStorage.setItem(LS.lang, state.lang);
-  applyLang();
-  refresh();
-});
+$("langBtn").addEventListener("click", openLangSheet);
 
 /* ---------- init ---------- */
 

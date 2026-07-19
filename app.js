@@ -149,6 +149,7 @@ const LS = {
   prices: "cngsaathi_prices",
   open24: "cngsaathi_open24",
   outbox: "cngsaathi_outbox",
+  addr: "cngsaathi_addr",
 };
 
 const state = {
@@ -401,6 +402,7 @@ function openCandidateSheet(id) {
   if (!c) return;
   openSheet(`
     <h2>${esc(c.name || t("fuelName"))}</h2>
+    <p class="sub" id="addrLine" data-for="${id}">📍 …</p>
     <p class="sub">${t("candSub")}</p>
     <p class="sheet-status">${t("candQ")}</p>
     <div class="big-btns">
@@ -409,6 +411,7 @@ function openCandidateSheet(id) {
       <button class="btn-plain" data-act="close">${t("candSkip")}</button>
     </div>
   `);
+  fillAddress(id, c.lat, c.lon);
 }
 
 const DOT_COLOR = { yes: "#2ecc71", no: "#ff5d52", queue: "#f5a623", none: "#ffd23f" };
@@ -445,6 +448,31 @@ function updateUserMarker(coords) {
     state.userMarker.setLatLng(ll);
     state.accCircle.setLatLng(ll).setRadius(coords.accuracy || 0);
   }
+}
+
+const addrCache = JSON.parse(localStorage.getItem(LS.addr) || "{}");
+
+async function fillAddress(id, lat, lon) {
+  const set = (txt) => {
+    const el = document.getElementById("addrLine");
+    if (el && el.dataset.for === id) el.textContent = "📍 " + txt;
+  };
+  if (addrCache[id]) { set(addrCache[id]); return; }
+  try {
+    const r = await (await fetch(
+      `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=16&accept-language=${state.lang === "hi" ? "hi,en" : "en"}`
+    )).json();
+    const a = r.address || {};
+    const parts = [...new Set([
+      a.road, a.neighbourhood || a.suburb || a.village || a.town,
+      a.city || a.town || a.state_district || a.county, a.state,
+    ].filter(Boolean))].slice(0, 3);
+    const txt = parts.join(", ") || (r.display_name || "").split(",").slice(0, 3).join(",");
+    if (!txt) return;
+    addrCache[id] = txt;
+    localStorage.setItem(LS.addr, JSON.stringify(addrCache));
+    set(txt);
+  } catch {}
 }
 
 async function geocode(q) {
@@ -561,7 +589,7 @@ function openStationSheet(id) {
     : `${t("open24no")} <span class="age">(${v.no}✓)</span>`;
   openSheet(`
     <h2>${esc(s.name)}</h2>
-    <p class="sub">${esc(s.place || "")} ${distText(s) ? "· " + distText(s) : ""}</p>
+    <p class="sub" id="addrLine" data-for="${id}">${esc(s.place) || "📍 …"} ${distText(s) ? "· " + distText(s) : ""}</p>
     <p class="sheet-status">${st.html}</p>
     <div class="big-btns">
       <button class="btn-yes" data-act="yes" data-id="${id}">${t("statusYes")}</button>
@@ -587,6 +615,7 @@ function openStationSheet(id) {
       hist.map((r) => `<li>${STATUS_EMOJI[r.s]} ${t(STATUS_KEY[r.s]).replace(/^..\s*/, "")}${r.q ? ` (~${r.q} ${t("mins")})` : ""} · ${ageText(r.t)}</li>`).join("") +
       `</ul></div>` : ""}
   `);
+  if (!s.place) fillAddress(id, s.lat, s.lon);
 }
 
 function openQueueSheet(id) {

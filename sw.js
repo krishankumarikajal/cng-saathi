@@ -1,4 +1,4 @@
-const SHELL_CACHE = "cngsaathi-shell-v1";
+const SHELL_CACHE = "cngsaathi-shell-v2";
 const TILE_CACHE = "cngsaathi-tiles-v1";
 const SHELL = [
   "./", "index.html", "styles.css", "app.js",
@@ -53,7 +53,22 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(cacheFirst(e.request, TILE_CACHE, true));
     return;
   }
-  if (url.hostname === "unpkg.com" || url.origin === location.origin) {
+  if (url.hostname === "unpkg.com") {
     e.respondWith(cacheFirst(e.request, SHELL_CACHE));
+    return;
+  }
+  if (url.origin === location.origin) {
+    // network-first so app updates reach users; cache is the offline fallback
+    e.respondWith(
+      fetch(e.request)
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(SHELL_CACHE).then((c) => c.put(e.request, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(e.request))
+    );
   }
 });

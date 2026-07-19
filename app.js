@@ -72,6 +72,15 @@ const STR = {
     rangeAll: "सब",
     drivers: "ड्राइवर",
     newPumpDefault: "CNG पंप (नया)",
+    sideAhead: "🧭 सीधे आगे इसी रास्ते पर",
+    sideLeft: "🧭 बाईं ओर — आपकी साइड ✅",
+    sideRight: "🧭 दाईं ओर — उल्टी साइड, यू-टर्न लग सकता है",
+    sideBehind: "🧭 आपके पीछे",
+    sideSameShort: "आपकी साइड ✅",
+    sideOppShort: "उल्टी साइड ↩️",
+    sideBehindShort: "पीछे",
+    nextPump: "अगला CNG",
+    outOfRange: "रेंज से बाहर!",
   },
   en: {
     appName: "CNG Saathi",
@@ -144,6 +153,15 @@ const STR = {
     rangeAll: "All",
     drivers: "drivers",
     newPumpDefault: "CNG pump (new)",
+    sideAhead: "🧭 Straight ahead on this road",
+    sideLeft: "🧭 On your left — your side ✅",
+    sideRight: "🧭 On the right — opposite side, U-turn likely",
+    sideBehind: "🧭 Behind you",
+    sideSameShort: "your side ✅",
+    sideOppShort: "opposite side ↩️",
+    sideBehindShort: "behind",
+    nextPump: "Next CNG",
+    outOfRange: "Out of range!",
   },
   mr: {
     appName: "CNG साथी",
@@ -215,6 +233,15 @@ const STR = {
     rangeAll: "सर्व",
     drivers: "ड्रायव्हर",
     newPumpDefault: "CNG पंप (नवीन)",
+    sideAhead: "🧭 सरळ पुढे याच रस्त्यावर",
+    sideLeft: "🧭 डावीकडे — तुमची बाजू ✅",
+    sideRight: "🧭 उजवीकडे — विरुद्ध बाजू, यू-टर्न लागू शकतो",
+    sideBehind: "🧭 तुमच्या मागे",
+    sideSameShort: "तुमची बाजू ✅",
+    sideOppShort: "विरुद्ध बाजू ↩️",
+    sideBehindShort: "मागे",
+    nextPump: "पुढील CNG",
+    outOfRange: "रेंजच्या बाहेर!",
   },
   gu: {
     appName: "CNG સાથી",
@@ -286,6 +313,15 @@ const STR = {
     rangeAll: "બધા",
     drivers: "ડ્રાઇવર",
     newPumpDefault: "CNG પંપ (નવો)",
+    sideAhead: "🧭 સીધા આગળ આ જ રસ્તે",
+    sideLeft: "🧭 ડાબી બાજુ — તમારી બાજુ ✅",
+    sideRight: "🧭 જમણી બાજુ — સામેની બાજુ, યુ-ટર્ન લાગી શકે",
+    sideBehind: "🧭 તમારી પાછળ",
+    sideSameShort: "તમારી બાજુ ✅",
+    sideOppShort: "સામેની બાજુ ↩️",
+    sideBehindShort: "પાછળ",
+    nextPump: "આગળનું CNG",
+    outOfRange: "રેન્જની બહાર!",
   },
 };
 
@@ -314,6 +350,8 @@ const state = {
   follow: false,
   wakeLock: null,
   accCircle: null,
+  heading: null,
+  nextPumpId: null,
   noCng: JSON.parse(localStorage.getItem("cngsaathi_no_cng") || "[]"),
   prices: JSON.parse(localStorage.getItem("cngsaathi_prices") || "{}"),
   open24: JSON.parse(localStorage.getItem("cngsaathi_open24") || "{}"),
@@ -428,6 +466,24 @@ function ageText(ts) {
   const h = Math.round(m / 60);
   if (h < 24) return `${h} ${t("hrAgo")}`;
   return `${Math.round(h / 24)} ${t("dayAgo")}`;
+}
+
+function bearingDeg(a, b) {
+  const d = Math.PI / 180;
+  const y = Math.sin((b.lon - a.lon) * d) * Math.cos(b.lat * d);
+  const x = Math.cos(a.lat * d) * Math.sin(b.lat * d) -
+    Math.sin(a.lat * d) * Math.cos(b.lat * d) * Math.cos((b.lon - a.lon) * d);
+  return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+}
+
+/* Which side of the (left-hand-traffic) road a pump is on, relative to travel heading */
+function sideOf(s) {
+  if (state.heading == null || !state.pos) return null;
+  const rel = (bearingDeg(state.pos, s) - state.heading + 360) % 360;
+  if (rel < 30 || rel > 330) return "ahead";
+  if (rel < 150) return "right";
+  if (rel <= 210) return "behind";
+  return "left";
 }
 
 function haversineKm(a, b) {
@@ -746,6 +802,7 @@ function openStationSheet(id) {
     <h2>${esc(s.name)}</h2>
     <p class="sub" id="addrLine" data-for="${id}">${esc(s.place) || "📍 …"} ${distText(s) ? "· " + distText(s) : ""}</p>
     <p class="sheet-status">${st.html}</p>
+    ${(() => { const sd = sideOf(s); return sd ? `<p class="side-line">${t({ ahead: "sideAhead", left: "sideLeft", right: "sideRight", behind: "sideBehind" }[sd])}</p>` : ""; })()}
     <div class="big-btns">
       <button class="btn-yes" data-act="yes" data-id="${id}">${t("statusYes")}</button>
       <button class="btn-no" data-act="no" data-id="${id}">${t("statusNo")}</button>
@@ -894,12 +951,42 @@ document.addEventListener("visibilitychange", () => {
 function onWatchPos(p) {
   const first = !state.pos;
   state.pos = { lat: p.coords.latitude, lon: p.coords.longitude };
+  if (p.coords.speed > 2 && p.coords.heading != null && !isNaN(p.coords.heading)) {
+    state.heading = p.coords.heading;
+  }
   $("geoBanner").classList.add("hidden");
   updateUserMarker(p.coords);
   if (state.follow) {
     if (first) state.map.setView([state.pos.lat, state.pos.lon], Math.max(state.map.getZoom(), 14));
     else state.map.panTo([state.pos.lat, state.pos.lon]);
   }
+  updateNextPump();
+}
+
+function updateNextPump() {
+  const el = $("nextPump");
+  if (!el) return;
+  if (!state.follow || !state.pos) { el.classList.add("hidden"); state.nextPumpId = null; return; }
+  let best = null, bestScore = Infinity;
+  allStations().forEach((s) => {
+    const r = latestReport(s.id);
+    if (r && r.s === "no" && Date.now() - r.t < FRESH_MS) return;
+    const d = haversineKm(state.pos, s);
+    if (d > 100) return;
+    const side = sideOf(s);
+    const penalty = side === "right" ? 1.6 : side === "behind" ? 2.5 : 1;
+    const score = d * penalty;
+    if (score < bestScore) { bestScore = score; best = { s, d, side }; }
+  });
+  if (!best) { el.classList.add("hidden"); state.nextPumpId = null; return; }
+  state.nextPumpId = best.s.id;
+  const sideTxt = best.side == null ? "" :
+    best.side === "right" ? " · " + t("sideOppShort") :
+    best.side === "behind" ? " · " + t("sideBehindShort") : " · " + t("sideSameShort");
+  const over = state.rangeKm && best.d > state.rangeKm ? " ⚠️ " + t("outOfRange") : "";
+  const km = best.d < 10 ? best.d.toFixed(1) : Math.round(best.d);
+  el.innerHTML = `⛽ ${t("nextPump")}: <b>${esc(best.s.name)}</b> · ${km} ${t("kmUnit")}${sideTxt}${over}`;
+  el.classList.remove("hidden");
 }
 
 function startFollow() {
@@ -922,6 +1009,7 @@ function stopFollow(full) {
   state.follow = false;
   $("locateBtn").classList.remove("active");
   releaseWakeLock();
+  updateNextPump();
   if (full && state.watchId != null) {
     navigator.geolocation.clearWatch(state.watchId);
     state.watchId = null;
@@ -1079,6 +1167,7 @@ $("locateBtn").addEventListener("click", () => {
 });
 $("addFab").addEventListener("click", openAddSheet);
 $("sheetBackdrop").addEventListener("click", closeSheet);
+$("nextPump").addEventListener("click", () => { if (state.nextPumpId) openStationSheet(state.nextPumpId); });
 $("langBtn").addEventListener("click", openLangSheet);
 
 /* ---------- init ---------- */

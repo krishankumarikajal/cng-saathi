@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1410">
+<title>CNG साथी — पूरे भारत में CNG कहाँ मिल रही है</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-icon">⛽</span>
+    <div class="brand-text">
+      <h1 data-i18n="appName">CNG साथी</h1>
+      <p data-i18n="appTag">ड्राइवर से ड्राइवर तक, ताज़ा खबर</p>
+    </div>
+  </div>
+  <button id="langBtn" class="lang-btn" aria-label="Change language">EN</button>
+</header>
+
+<div class="searchbar">
+  <div class="search-row">
+    <input id="searchInput" type="search" data-i18n-ph="searchPh" placeholder="शहर या पंप खोजें…" autocomplete="off">
+    <button id="routeBtn" class="route-btn" aria-label="Route">🛣️</button>
+  </div>
+</div>
+
+<div id="geoBanner" class="geo-banner hidden">
+  <button id="geoBtn" data-i18n="geoBtn">📍 मेरे पास के CNG पंप दिखाएँ</button>
+</div>
+
+<main>
+  <section id="mapView" class="map-view">
+    <div id="map"></div>
+    <div id="rangeChips" class="range-chips">
+      <button data-km="0" class="active" data-i18n="rangeAll">सब</button>
+      <button data-km="50">50</button>
+      <button data-km="100">100</button>
+      <button data-km="200">200</button>
+    </div>
+    <button id="locateBtn" class="locate-btn" aria-label="My location">🎯</button>
+  </section>
+</main>
+
+<button id="addFab" class="fab" data-i18n="addFab">➕ पंप जोड़ें</button>
+
+<div id="sheetBackdrop" class="sheet-backdrop hidden"></div>
+<div id="sheet" class="sheet hidden" role="dialog" aria-modal="true"></div>
+
+<div id="toast" class="toast hidden"></div>
+
+<footer class="credits">
+  <span data-i18n="credits">स्टेशन डेटा © OpenStreetMap contributors (ODbL) + आप जैसे ड्राइवर</span>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script src="seed-stations.js"></script>
+<script src="fuel-stations.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
